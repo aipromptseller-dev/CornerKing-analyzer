@@ -1,0 +1,62 @@
+import streamlit as st
+import pandas as pd
+import requests
+
+# 1. Dashboard Config
+st.set_page_config(page_title="CornerKing Elite v1.0", layout="wide")
+st.markdown("""
+    <style>
+    .main { background-color: #0e1117; color: #00ff41; }
+    .stMetric { background-color: #1a1c24; border: 1px solid #00ff41; padding: 10px; border-radius: 10px; }
+    </style>
+    """, unsafe_allow_html=True)
+
+st.title("🏆 CORNERKING ELITE: Day 3/30")
+st.sidebar.header("Debt Clock: R495,150 Left")
+
+# 2. Today's Matches - 18 March 2026
+matches = [
+    {"match": "Liverpool vs Galatasaray", "league": "UCL", "time": "21:00", "avg_c": 11.2, "status": "SIEGE POTENTIAL"},
+    {"match": "Man City vs Real Madrid", "league": "UCL", "time": "21:00", "avg_c": 12.4, "status": "ELITE STORM"},
+    {"match": "Golden Arrows vs Stellenbosch", "league": "PSL", "time": "19:30", "avg_c": 9.8, "status": "LOCAL VALUE"}
+]
+
+# 3. Pressure Index Calculator (The Algorithm)
+def calculate_pressure(attacks, possession):
+    # Pro-Logic: Attacks per minute vs Possession quality
+    return round((attacks / 90) * (possession / 100) * 10, 2)
+
+st.subheader("🔥 Live Corner Storm Tracker")
+cols = st.columns(3)
+
+for i, m in enumerate(matches):
+    with cols[i]:
+        st.metric(label=m['match'], value=f"{m['avg_c']} Avg", delta=m['status'])
+        st.write(f"🏆 League: {m['league']} | ⏰ Kickoff: {m['time']}")
+
+# 4. The 2.00 Odds Multi-Generator
+st.divider()
+st.header("🎯 Today's 2.00 Odds Multi-Bet")
+multi_col1, multi_col2 = st.columns([2, 1])
+
+with multi_col1:
+    st.success("STAKE THIS ON EASYBET: R1,000 for R3,200 Payout")
+    st.code("""
+    1. Liverpool vs Gala: Over 9.5 Corners
+    2. Man City vs Real Madrid: Over 9.5 Corners
+    3. Golden Arrows vs Stellies: Over 7.5 Corners
+    """)
+
+with multi_col2:
+    st.info("Why this wins: Both UCL matches are 2nd legs. Losing teams MUST attack, forcing late corner frenzies.")
+
+# 5. Live Analysis Tool (Personal Use)
+st.divider()
+st.sidebar.subheader("Live Pressure Tool")
+att = st.sidebar.number_input("Dangerous Attacks", 0, 200, 45)
+poss = st.sidebar.slider("Possession %", 0, 100, 60)
+score = calculate_pressure(att, poss)
+
+st.sidebar.metric("Pressure Score", score)
+if score > 5.0:
+    st.sidebar.error("🔥 STORM WARNING: BET OVER NEXT CORNER!")
